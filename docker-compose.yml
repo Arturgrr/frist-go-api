@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  db:
+    image: bitnami/postgresql:latest
+    restart: unless-stopped 
+    environment:
+      POSTGRES_DB: ${GOBID_DB_NAME}
+      POSTGRES_USER: ${GOBID_DB_USER}
+      POSTGRES_PASSWORD: ${GOBID_DB_PASSWORD}
+    ports:
+      - ${GOBID_DB_PORT:-5432}:5432
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:
+    driver: local
+
